@@ -6060,6 +6060,7 @@ GameObject:
   - component: {fileID: 530120023}
   - component: {fileID: 530120028}
   - component: {fileID: 530120027}
+  - component: {fileID: 530120029}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -6156,8 +6157,8 @@ Transform:
   m_GameObject: {fileID: 530120022}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0.7071068, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 2.19, y: 1.05, z: 4.27}
-  m_LocalScale: {x: 0.15, y: 1.2, z: 1.5}
+  m_LocalPosition: {x: 2.19, y: 1.41, z: 4.22}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1373140971}
@@ -6259,6 +6260,31 @@ MonoBehaviour:
   cameraTransform: {fileID: 1373140971}
   mouseSensitivity: 15
   lookLimit: 80
+--- !u!143 &530120029
+CharacterController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 530120022}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Height: 1.9999999
+  m_Radius: 0.5000001
+  m_SlopeLimit: 45
+  m_StepOffset: 0.3
+  m_SkinWidth: 0.08
+  m_MinMoveDistance: 0.001
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &539973627
 GameObject:
   m_ObjectHideFlags: 0
@@ -12788,7 +12814,7 @@ Transform:
   m_GameObject: {fileID: 1373140968}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 2.1333344, y: 0.475, z: 0.026666623}
+  m_LocalPosition: {x: -0.02, y: 0.9, z: 0.03}
   m_LocalScale: {x: 0.66666645, y: 0.83333325, z: 6.6666646}
   m_ConstrainProportionsScale: 0
   m_Children: []
