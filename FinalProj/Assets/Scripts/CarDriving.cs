@@ -1,0 +1,52 @@
+using UnityEngine;
+
+public class CarDriving : MonoBehaviour
+{
+    public Transform[] waypoints;
+
+    public float speed = 4f;
+    public float turnSpeed = 120f;
+
+    private int currentPoint = 0;
+
+    public bool arrived = false;
+
+    void Update()
+    {
+        if (currentPoint >= waypoints.Length)
+        {
+            arrived = true;
+            return;
+        }
+
+        Transform target = waypoints[currentPoint];
+
+        Vector3 direction =
+            target.position - transform.position;
+
+        if (direction.magnitude < 0.05f)
+        {
+            currentPoint = currentPoint + 1;
+            return;
+        }
+
+        Quaternion targetRotation =
+            Quaternion.LookRotation(direction);
+
+        transform.rotation = Quaternion.RotateTowards(
+            transform.rotation,
+            targetRotation,
+            turnSpeed * Time.deltaTime
+        );
+
+        if (Quaternion.Angle(
+            transform.rotation, targetRotation) < 5f)
+        {
+            transform.position = Vector3.MoveTowards(
+                transform.position,
+                target.position,
+                speed * Time.deltaTime
+            );
+        }
+    }
+}

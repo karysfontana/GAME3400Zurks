@@ -9,6 +9,7 @@ public class BurgerAssembly : MonoBehaviour
 
     public float assemblyDistance = 2f;
     public float cheeseOverlap = 0.04f;
+    public bool burgerCompleted = false;
 
     private float stackHeight = 0f;
 
@@ -55,8 +56,8 @@ public class BurgerAssembly : MonoBehaviour
 
         if (burgerStack.Count == recipe.Length)
         {
-            Debug.Log("Burger is already completed!");
-            return;
+            burgerCompleted = true;
+            Debug.Log("Burger Completed!");
         }
 
         GameObject ingredient = pickup.heldIngredient;
