@@ -26,6 +26,11 @@ public class BurgerAssembly : MonoBehaviour
 
     void Update()
     {
+        if (pickup.gameObject.activeInHierarchy == false)
+        {
+            return;
+        }
+
         if (Keyboard.current == null)
         {
             return;
@@ -56,8 +61,7 @@ public class BurgerAssembly : MonoBehaviour
 
         if (burgerStack.Count == recipe.Length)
         {
-            burgerCompleted = true;
-            Debug.Log("Burger Completed!");
+            return;
         }
 
         GameObject ingredient = pickup.heldIngredient;
@@ -108,6 +112,7 @@ public class BurgerAssembly : MonoBehaviour
 
         if (burgerStack.Count == recipe.Length)
         {
+            burgerCompleted = true;
             Debug.Log("Burger Completed!");
         }
     }
@@ -143,45 +148,48 @@ public class BurgerAssembly : MonoBehaviour
         return bounds;
     }
 
-    
     void LateUpdate()
-{
-    float distance = Vector3.Distance(
-        pickup.transform.position,
-        placementPoint.position
-    );
-
-    if (distance > assemblyDistance)
     {
-        return;
-    }
+        if (pickup.gameObject.activeInHierarchy == false)
+        {
+            return;
+        }
 
-    if (burgerStack.Count == recipe.Length)
-    {
-        pickup.pickupPrompt.text = "Burger Completed!";
+        if (burgerCompleted == true)
+        {
+            return;
+        }
+
+        float distance = Vector3.Distance(
+            pickup.transform.position,
+            placementPoint.position
+        );
+
+        if (distance > assemblyDistance)
+        {
+            return;
+        }
+
+        if (pickup.heldIngredient == null)
+        {
+            return;
+        }
+
+        string nextIngredient = recipe[burgerStack.Count];
+
+        if (pickup.heldIngredient.name == nextIngredient)
+        {
+            pickup.pickupPrompt.text =
+                "Press F to Add " + nextIngredient +
+                "\nPress E to Put Down";
+        }
+        else
+        {
+            pickup.pickupPrompt.text =
+                "You need: " + nextIngredient +
+                "\nPress E to Put Down";
+        }
+
         pickup.pickupPrompt.gameObject.SetActive(true);
-        return;
     }
-
-    if (pickup.heldIngredient == null)
-    {
-        return;
-    }
-
-    string nextIngredient = recipe[burgerStack.Count];
-
-    if (pickup.heldIngredient.name == nextIngredient)
-    {
-        pickup.pickupPrompt.text =
-            "Press F to Add " + nextIngredient;
-    }
-    else
-    {
-        pickup.pickupPrompt.text =
-            "You need: " + nextIngredient;
-    }
-
-    pickup.pickupPrompt.gameObject.SetActive(true);
 }
-}
-

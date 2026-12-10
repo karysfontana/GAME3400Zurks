@@ -3,6 +3,7 @@ using UnityEngine;
 public class CarDriving : MonoBehaviour
 {
     public Transform[] waypoints;
+    public Transform[] exitWaypoints;
 
     public float speed = 4f;
     public float turnSpeed = 120f;
@@ -10,9 +11,15 @@ public class CarDriving : MonoBehaviour
     private int currentPoint = 0;
 
     public bool arrived = false;
+    public bool leaving = false;
 
     void Update()
     {
+        if (arrived == true)
+        {
+            return;
+        }
+
         if (currentPoint >= waypoints.Length)
         {
             arrived = true;
@@ -48,5 +55,13 @@ public class CarDriving : MonoBehaviour
                 speed * Time.deltaTime
             );
         }
+    }
+
+    public void StartExit()
+    {
+        waypoints = exitWaypoints;
+        currentPoint = 0;
+        arrived = false;
+        leaving = true;
     }
 }
