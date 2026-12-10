@@ -26,13 +26,13 @@ public class IngredientPickup : MonoBehaviour
         bool pressedE = Keyboard.current != null &&
                         Keyboard.current.eKey.wasPressedThisFrame;
 
-        // Holding an ingredient
+
         if (heldIngredient != null)
         {
             pickupPrompt.text =
                 "Press E to Put Down " + heldIngredient.name;
 
-            pickupPrompt.gameObject.SetActive(true);
+            pickupPrompt.gameObject.SetActive(false);
 
             if (pressedE)
             {
@@ -42,7 +42,7 @@ public class IngredientPickup : MonoBehaviour
             return;
         }
 
-        // Find a nearby ingredient
+
         Rigidbody ingredient = FindIngredient();
 
         if (ingredient != null)

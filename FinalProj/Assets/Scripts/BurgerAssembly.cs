@@ -12,8 +12,7 @@ public class BurgerAssembly : MonoBehaviour
 
     private float stackHeight = 0f;
 
-    private List<GameObject> burgerStack =
-        new List<GameObject>();
+    private List<GameObject> burgerStack = new List<GameObject>();
 
     private string[] recipe =
     {
@@ -54,7 +53,7 @@ public class BurgerAssembly : MonoBehaviour
             return;
         }
 
-        if (burgerStack.Count >= recipe.Length)
+        if (burgerStack.Count == recipe.Length)
         {
             Debug.Log("Burger is already completed!");
             return;
@@ -70,41 +69,25 @@ public class BurgerAssembly : MonoBehaviour
             return;
         }
 
-        Renderer[] renderers =
-            ingredient.GetComponentsInChildren<Renderer>();
+        Bounds bounds = GetBounds(ingredient);
 
-        if (renderers.Length == 0)
+        if (ingredient.name == "MeltedCheese")
         {
-            return;
-        }
-
-        Bounds bounds = renderers[0].bounds;
-
-        foreach (Renderer renderer in renderers)
-        {
-            if (renderer.enabled)
-            {
-                bounds.Encapsulate(renderer.bounds);
-            }
+            stackHeight = stackHeight - cheeseOverlap;
         }
 
         Vector3 target = placementPoint.position;
 
-        target.y += stackHeight;
+        target.y = target.y + stackHeight;
 
-        if (ingredient.name == "MeltedCheese")
-        {
-        target.y -= cheeseOverlap;
-        }
-
-        Vector3 bottomCenter = new Vector3(
+        Vector3 bottom = new Vector3(
             bounds.center.x,
             bounds.min.y,
             bounds.center.z
         );
 
-        ingredient.transform.position +=
-            target - bottomCenter;
+        ingredient.transform.position =
+            ingredient.transform.position + target - bottom;
 
         Rigidbody rb = ingredient.GetComponent<Rigidbody>();
 
@@ -114,12 +97,7 @@ public class BurgerAssembly : MonoBehaviour
 
         burgerStack.Add(ingredient);
 
-        stackHeight += bounds.size.y;
-
-        if (ingredient.name == "MeltedCheese")
-        {
-        stackHeight -= cheeseOverlap;
-        }
+        stackHeight = stackHeight + bounds.size.y;
 
         pickup.heldIngredient = null;
 
@@ -132,4 +110,77 @@ public class BurgerAssembly : MonoBehaviour
             Debug.Log("Burger Completed!");
         }
     }
+
+    Bounds GetBounds(GameObject ingredient)
+    {
+        Renderer[] renderers =
+            ingredient.GetComponentsInChildren<Renderer>();
+
+        Bounds bounds = new Bounds(
+            ingredient.transform.position,
+            Vector3.zero
+        );
+
+        bool found = false;
+
+        for (int i = 0; i < renderers.Length; i++)
+        {
+            if (renderers[i].enabled)
+            {
+                if (found == false)
+                {
+                    bounds = renderers[i].bounds;
+                    found = true;
+                }
+                else
+                {
+                    bounds.Encapsulate(renderers[i].bounds);
+                }
+            }
+        }
+
+        return bounds;
+    }
+
+    
+    void LateUpdate()
+{
+    float distance = Vector3.Distance(
+        pickup.transform.position,
+        placementPoint.position
+    );
+
+    if (distance > assemblyDistance)
+    {
+        return;
+    }
+
+    if (burgerStack.Count == recipe.Length)
+    {
+        pickup.pickupPrompt.text = "Burger Completed!";
+        pickup.pickupPrompt.gameObject.SetActive(true);
+        return;
+    }
+
+    if (pickup.heldIngredient == null)
+    {
+        return;
+    }
+
+    string nextIngredient = recipe[burgerStack.Count];
+
+    if (pickup.heldIngredient.name == nextIngredient)
+    {
+        pickup.pickupPrompt.text =
+            "Press F to Add " + nextIngredient;
+    }
+    else
+    {
+        pickup.pickupPrompt.text =
+            "You need: " + nextIngredient;
+    }
+
+    pickup.pickupPrompt.gameObject.SetActive(true);
 }
+}
+
