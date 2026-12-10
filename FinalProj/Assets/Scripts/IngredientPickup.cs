@@ -1,87 +1,178 @@
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 using TMPro;
 
 public class IngredientPickup : MonoBehaviour
 {
-    public Camera playerCamera;
     public Transform holdPoint;
     public TMP_Text pickupPrompt;
+    public float pickupDistance = 1.5f;
 
-    public float pickupDistance = 5f;
+    public GameObject heldIngredient;
 
-    private GameObject heldIngredient;
+    private Quaternion originalRotation;
+    private Vector3 centerOffset;
+
+    private IngredientPutDown putDown;
+
+    void Start()
+    {
+        putDown = GetComponent<IngredientPutDown>();
+    }
 
     void Update()
     {
-        pickupPrompt.gameObject.SetActive(false);
+        bool pressedE = Keyboard.current != null &&
+                        Keyboard.current.eKey.wasPressedThisFrame;
 
+        // Holding an ingredient
         if (heldIngredient != null)
         {
+            pickupPrompt.text =
+                "Press E to Put Down " + heldIngredient.name;
+
+            pickupPrompt.gameObject.SetActive(true);
+
+            if (pressedE)
+            {
+                putDown.PutDown();
+            }
+
             return;
         }
 
+        // Find a nearby ingredient
         Rigidbody ingredient = FindIngredient();
 
         if (ingredient != null)
         {
+            pickupPrompt.text =
+                "Press E to Pick Up " + ingredient.name;
+
             pickupPrompt.gameObject.SetActive(true);
 
-            if (Keyboard.current != null &&
-                Keyboard.current.eKey.wasPressedThisFrame)
+            if (pressedE)
             {
                 PickUp(ingredient);
             }
+        }
+        else
+        {
+            pickupPrompt.gameObject.SetActive(false);
         }
     }
 
     Rigidbody FindIngredient()
     {
-        RaycastHit[] hits = Physics.RaycastAll(
-            playerCamera.transform.position,
-            playerCamera.transform.forward,
-            pickupDistance
+        Vector3 bottom = transform.position + Vector3.down;
+        Vector3 top = transform.position + Vector3.up;
+
+        Collider[] colliders = Physics.OverlapCapsule(
+            bottom,
+            top,
+            pickupDistance,
+            Physics.DefaultRaycastLayers,
+            QueryTriggerInteraction.Ignore
         );
 
-        System.Array.Sort(hits,
-            (a, b) => a.distance.CompareTo(b.distance));
+        Rigidbody nearestIngredient = null;
+        float nearestDistance = float.MaxValue;
 
-        foreach (RaycastHit hit in hits)
+        foreach (Collider col in colliders)
         {
-            // Ignore the player's own colliders
-            if (hit.collider.transform.IsChildOf(transform))
-            {
-                continue;
-            }
-
-            Rigidbody rb = hit.collider.attachedRigidbody;
+            Rigidbody rb = col.attachedRigidbody;
 
             if (rb != null && rb.CompareTag("Ingredient"))
             {
-                return rb;
-            }
+                Vector3 playerPosition = transform.position;
+                Vector3 itemPosition = col.bounds.center;
 
-            return null;
+                playerPosition.y = 0;
+                itemPosition.y = 0;
+
+                float distance = Vector3.Distance(
+                    playerPosition,
+                    itemPosition
+                );
+
+                if (distance < nearestDistance)
+                {
+                    nearestDistance = distance;
+                    nearestIngredient = rb;
+                }
+            }
         }
 
-        return null;
+        return nearestIngredient;
     }
 
     void PickUp(Rigidbody rb)
     {
         heldIngredient = rb.gameObject;
 
+        originalRotation = heldIngredient.transform.rotation;
+
         rb.isKinematic = true;
         rb.useGravity = false;
         rb.detectCollisions = false;
 
-        heldIngredient.transform.SetParent(holdPoint);
+        heldIngredient.transform.SetParent(null, true);
 
-        heldIngredient.transform.localPosition = Vector3.zero;
-        heldIngredient.transform.localRotation = Quaternion.identity;
+        Bounds bounds = GetModelBounds(heldIngredient);
+
+        centerOffset = heldIngredient.transform
+            .InverseTransformPoint(bounds.center);
 
         pickupPrompt.gameObject.SetActive(false);
 
         Debug.Log("Picked up: " + heldIngredient.name);
     }
+
+    void LateUpdate()
+    {
+        if (heldIngredient != null)
+        {
+            Transform item = heldIngredient.transform;
+
+            item.rotation = originalRotation;
+
+            item.position += holdPoint.position -
+                             item.TransformPoint(centerOffset);
+        }
+    }
+
+    Bounds GetModelBounds(GameObject obj)
+    {
+        Renderer[] renderers =
+            obj.GetComponentsInChildren<Renderer>();
+
+        Bounds bounds = new Bounds(
+            obj.transform.position,
+            Vector3.zero
+        );
+
+        bool foundRenderer = false;
+
+        foreach (Renderer renderer in renderers)
+        {
+            if (!renderer.enabled)
+            {
+                continue;
+            }
+
+            if (!foundRenderer)
+            {
+                bounds = renderer.bounds;
+                foundRenderer = true;
+            }
+            else
+            {
+                bounds.Encapsulate(renderer.bounds);
+            }
+        }
+
+        return bounds;
+    }
 }
+
