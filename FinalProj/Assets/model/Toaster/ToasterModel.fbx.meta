@@ -3,7 +3,27 @@ guid: 93d9a7684e7b72d4b861c212168457b9
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GrillMetal
+    second: {fileID: 2100000, guid: e5480a22a7b81dd4f934807e59cce22a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: METAL
+    second: {fileID: 2100000, guid: b3d7a0dd8e2232346a1a453cece34fdd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NewRubber
+    second: {fileID: 2100000, guid: d36fcd7735ef81d4b88ee33a41390836, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RubberThing
+    second: {fileID: 2100000, guid: 5ba7ac83521deff4286156bddbee7051, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -76,8 +96,8 @@ ModelImporter:
     useFileScale: 1
     strictVertexDataChecks: 0
   tangentSpace:
-    normalSmoothAngle: 180
-    normalImportMode: 1
+    normalSmoothAngle: 60
+    normalImportMode: 0
     tangentImportMode: 3
     normalCalculationMode: 4
     legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
