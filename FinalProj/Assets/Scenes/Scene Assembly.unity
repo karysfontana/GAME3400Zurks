@@ -17942,7 +17942,6 @@ GameObject:
   - component: {fileID: 742503756}
   - component: {fileID: 742503755}
   - component: {fileID: 742503754}
-  - component: {fileID: 742503753}
   m_Layer: 0
   m_Name: Cube
   m_TagString: Untagged
@@ -17950,27 +17949,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!65 &742503753
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 742503752}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!23 &742503754
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -17996,7 +17974,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 89df7438aa820405e88a1ca78e0648ed, type: 2}
+  - {fileID: 2100000, guid: a74ea69e0a3f346ed9c9bdfae63a9bb5, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -25366,6 +25344,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PattyCorpSign (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 1314122664593054377, guid: f1cc7a5fc4ab9c74fac4b8dd915ac3f0, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 47933eb5e664a4674aba93ee88219310, type: 2}
     - target: {fileID: 2545899946928867890, guid: f1cc7a5fc4ab9c74fac4b8dd915ac3f0, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.9613
@@ -28859,7 +28841,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1178719117
 Transform:
   m_ObjectHideFlags: 0
