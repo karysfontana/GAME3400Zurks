@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using TMPro;
 
 public class OrderWindow : MonoBehaviour
@@ -43,10 +44,13 @@ public class OrderWindow : MonoBehaviour
 
         orderPrompt.gameObject.SetActive(false);
 
+        Debug.Log("Order completed!");
+
+        //SceneManager.LoadScene("EmployeePOV");
+
         car.SetActive(false);
 
         employee.SetActive(true);
 
-        Debug.Log("Order completed!");
     }
 }

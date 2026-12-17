@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement; 
 using TMPro;
 
 public class PickupWindow : MonoBehaviour
@@ -9,6 +10,7 @@ public class PickupWindow : MonoBehaviour
     public GameObject employee;
     public Transform carPickupPoint;
     public TMP_Text pickupPrompt;
+    public TMP_Text pickupResponse; 
 
     private bool delivered = false;
     private bool finished = false;
@@ -64,17 +66,20 @@ public class PickupWindow : MonoBehaviour
         car.transform.position = carPickupPoint.position;
         car.transform.rotation = carPickupPoint.rotation;
 
+
         employee.SetActive(false);
         car.SetActive(true);
-
+        // SceneManager.LoadScene("SceneAssembly");
         pickupPrompt.text = "Press E to Receive Burger";
     }
 
     void ReceiveBurger()
     {
         finished = true;
+        pickupResponse.text = "I think that guy was high or something... this is SO not what I ordered.";
 
         pickupPrompt.gameObject.SetActive(false);
+        pickupResponse.gameObject.SetActive(true);
 
         CarDriving driving = car.GetComponent<CarDriving>();
 
