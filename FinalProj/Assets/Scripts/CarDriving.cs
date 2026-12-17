@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement; 
 
 public class CarDriving : MonoBehaviour
 {
@@ -56,6 +57,11 @@ public class CarDriving : MonoBehaviour
                 target.position,
                 speed * Time.deltaTime
             );
+        }
+
+        if (currentPoint == waypoints.Length - 1)
+        {
+            SceneManager.LoadScene("CustomerPOV1"); 
         }
     }
 
