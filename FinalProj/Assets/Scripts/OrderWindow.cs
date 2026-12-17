@@ -6,8 +6,6 @@ using TMPro;
 public class OrderWindow : MonoBehaviour
 {
     public CarDriving carDriving;
-    public GameObject car;
-    public GameObject employee;
     public TMP_Text orderPrompt;
 
     private bool ordered = false;
@@ -41,16 +39,10 @@ public class OrderWindow : MonoBehaviour
     void Order()
     {
         ordered = true;
-
         orderPrompt.gameObject.SetActive(false);
 
         Debug.Log("Order completed!");
 
-        //SceneManager.LoadScene("EmployeePOV");
-
-        car.SetActive(false);
-
-        employee.SetActive(true);
-
+        SceneManager.LoadScene("EmployeePOV");
     }
 }
