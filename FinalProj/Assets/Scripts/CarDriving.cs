@@ -8,13 +8,19 @@ public class CarDriving : MonoBehaviour
     public float speed = 4f;
     public float turnSpeed = 120f;
 
-    private int currentPoint = 0;
-
+    public bool waitForPickup = false;
     public bool arrived = false;
     public bool leaving = false;
 
+    private int currentPoint = 0;
+
     void Update()
     {
+        if (waitForPickup == true && leaving == false)
+        {
+            return;
+        }
+
         if (arrived == true)
         {
             return;
@@ -27,9 +33,7 @@ public class CarDriving : MonoBehaviour
         }
 
         Transform target = waypoints[currentPoint];
-
-        Vector3 direction =
-            target.position - transform.position;
+        Vector3 direction = target.position - transform.position;
 
         if (direction.magnitude < 0.05f)
         {
@@ -37,8 +41,7 @@ public class CarDriving : MonoBehaviour
             return;
         }
 
-        Quaternion targetRotation =
-            Quaternion.LookRotation(direction);
+        Quaternion targetRotation = Quaternion.LookRotation(direction);
 
         transform.rotation = Quaternion.RotateTowards(
             transform.rotation,
@@ -46,8 +49,7 @@ public class CarDriving : MonoBehaviour
             turnSpeed * Time.deltaTime
         );
 
-        if (Quaternion.Angle(
-            transform.rotation, targetRotation) < 5f)
+        if (Quaternion.Angle(transform.rotation, targetRotation) < 5f)
         {
             transform.position = Vector3.MoveTowards(
                 transform.position,
