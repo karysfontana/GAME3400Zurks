@@ -14062,7 +14062,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &436801835
 RectTransform:
   m_ObjectHideFlags: 0
@@ -37093,7 +37093,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1178719117
 Transform:
   m_ObjectHideFlags: 0
@@ -50297,6 +50297,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1667308944}
   - component: {fileID: 1667308943}
+  - component: {fileID: 1667308945}
   m_Layer: 0
   m_Name: PickupManager
   m_TagString: Untagged
@@ -50311,7 +50312,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1667308942}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 819771ebd9bae8e46a322b03d973327d, type: 3}
   m_Name: 
@@ -50337,6 +50338,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1178719117}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1667308945
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1667308942}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 348cc144efc440c408e9cd3f4a7974eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EmployeeDelivery
+  burgerAssembly: {fileID: 1163479542}
+  deliveryPrompt: {fileID: 825479306}
 --- !u!1001 &1671188493
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -53260,7 +53275,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1747946109
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -54879,7 +54894,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1816078460
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -54893,8 +54908,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OrderWindow
   carDriving: {fileID: 1747946109}
-  car: {fileID: 1747946108}
-  employee: {fileID: 1398271389}
   orderPrompt: {fileID: 436801836}
 --- !u!4 &1816078461
 Transform:
