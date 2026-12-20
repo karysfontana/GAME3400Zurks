@@ -59,7 +59,7 @@ public class CarDriving : MonoBehaviour
             );
         }
 
-        if (currentPoint == waypoints.Length - 1)
+        if (currentPoint == waypoints.Length - 1 && leaving == true)
         {
             SceneManager.LoadScene("CustomerPOV1"); 
         }
